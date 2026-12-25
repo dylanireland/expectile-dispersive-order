@@ -1,0 +1,342 @@
+% The dispersive order does not imply the expectile dispersive order. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The dispersive order does not imply the expectile dispersive order}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\EE}{\mathrm E}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\disp}{\le_{\mathrm{disp}}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Dispersive order and expectiles]{The dispersive order does not imply the expectile dispersive order}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60E15, 62E10}
+\keywords{expectile, dispersive order, dilation order, interexpectile range, log-concave density}
+
+\begin{document}
+
+\begin{abstract}
+The expectile $e_X(u)$ of a random variable is an asymmetric version of its mean, just as the quantile is an
+asymmetric version of the median. In the expectile dispersive order of Eberl and Klar all differences
+$e_X(v)-e_X(u)$ with $0<u<v<1$ are compared. They asked whether it follows from the dispersive order, in which all
+differences of quantiles are compared, and proved the inequality for $u\le 1/2\le v$. We show that it can fail for
+every other pair of levels, already for variables with three values, and also for variables with densities. We find
+the exact loss: if $Y$ is more dispersed than $X$ and $u<v<1/2$, then the difference for $Y$ is at least $v/(1-v)$
+times the difference for $X$, and this factor is best possible. If at least one of the two variables has a log-concave
+density, then the dispersive order does imply the expectile dispersive order.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Expectiles}
+All random variables in this paper have a finite mean and are not constant. Write $s_+=\max(s,0)$. The
+\emph{expectile} $e_X(u)$ of $X$ at the level $u$, $0<u<1$, is the number $t$ with
+\begin{equation}\label{eq:def}
+u\,\EE(X-t)_+=(1-u)\,\EE(t-X)_+ .
+\end{equation}
+There is exactly one such $t$, because the left side minus the right side is continuous and strictly decreasing in
+$t$ and takes both signs. It grows strictly with $u$. Expectiles were introduced by Newey and Powell \cite{NP}. For
+$u=1/2$ equation \eqref{eq:def} says that $t$ is the mean. For other levels $t$ is a balance point with different
+weights: the values above $t$ pull with weight $u$, the values below $t$ with weight $1-u$.
+
+A tiny example: let $X$ be $0$ or $1$ with probability $1/2$ each. For $0\le t\le 1$ equation \eqref{eq:def} reads
+$u(1-t)=(1-u)t$, so $e_X(u)=u$. The quantiles of $X$ take only the values $0$ and $1$, but the expectiles run
+through all numbers between them.
+
+\subsection{The question}
+Let $F_X^{-1}(p)=\inf\{x:\PP(X\le x)\ge p\}$ be the quantile function of $X$. The variable $X$ is smaller than $Y$
+in the \emph{dispersive order}, $X\disp Y$, if
+\begin{equation}\label{eq:disp}
+F_X^{-1}(v)-F_X^{-1}(u)\le F_Y^{-1}(v)-F_Y^{-1}(u)\qquad\text{for all }0<u<v<1 .
+\end{equation}
+It says that $Y$ is more spread out than $X$ at every place; see Bickel and Lehmann \cite{BL} and Section 3.B of
+\cite{SS}. Eberl and Klar \cite[Definition 7]{EK} replaced the quantiles by expectiles. In their \emph{expectile
+dispersive order} the condition is
+\begin{equation}\label{eq:edisp}
+e_X(v)-e_X(u)\le e_Y(v)-e_Y(u)\qquad\text{for all }0<u<v<1 ,
+\end{equation}
+and in the \emph{weak} version it is required only for $u\le\frac12\le v$. They proved that the weak version is the
+same as the dilation order (their Theorem 9; one direction goes back to Bellini \cite{Be}). Since the dispersive order
+implies the dilation order, it implies the weak version, which is their Corollary 11. Zeng, Zhuang and Hu \cite{ZZH}
+also obtain the dilation order from differences of expectiles. Example 12 of \cite{EK} shows that \eqref{eq:edisp} does
+not imply \eqref{eq:disp}. About the converse the authors write: ``It is an open question if the reverse direction
+holds''.
+
+\subsection{Results}
+The answer is no. For $0<u<v<1$ let
+\[
+\varrho(u,v)=1\ \text{ if }u\le\tfrac12\le v,\qquad
+\varrho(u,v)=\frac{v}{1-v}\ \text{ if }v<\tfrac12,\qquad
+\varrho(u,v)=\frac{1-u}{u}\ \text{ if }u>\tfrac12 .
+\]
+
+\begin{theorem}\label{thm:main}
+Let $0<u<v<1$.
+\begin{enumerate}
+\item[(a)] If $X\disp Y$, then $e_Y(v)-e_Y(u)\ge\varrho(u,v)\,\bigl(e_X(v)-e_X(u)\bigr)$.
+\item[(b)] The factor is best possible: for every $r>\varrho(u,v)$ there are $X\disp Y$ with
+$e_Y(v)-e_Y(u)<r\,\bigl(e_X(v)-e_X(u)\bigr)$. One can choose them with three values each, and also with densities that
+are positive on a bounded interval and zero outside.
+\end{enumerate}
+\end{theorem}
+
+In particular the range $e(v)-e(u)$ respects the dispersive order for all $X$ and $Y$ if and only if
+$u\le\frac12\le v$. The ``if'' part is Corollary 11 of \cite{EK}; new are the other pairs of levels. The ranges
+$e(1-u)-e(u)$, $u<\frac12$, which \cite{EK} uses as measures of dispersion, are not affected. Eberl and Klar assume that
+the variables have no atoms and that their supports are intervals; the variables with densities in (b) satisfy this.
+Sections \ref{sec:three} and \ref{sec:dens} have examples to check by hand, with three values and with explicit densities.
+
+The dispersive order does imply the expectile dispersive order if one of the two variables is well behaved.
+
+\begin{theorem}\label{thm:pos}
+Let $X\disp Y$ have continuous distribution functions that are strictly increasing on open intervals which carry the
+laws. Suppose that for $Z=X$ or for $Z=Y$ the mean $\EE(t-Z\mid Z\le t)$ does not decrease when $t$ grows in the interval
+of $Z$, and that for $Z=X$ or for $Z=Y$ the mean $\EE(Z-t\mid Z>t)$ does not increase. Then \eqref{eq:edisp} holds. Both
+conditions are satisfied if at least one of $X$ and $Y$ has a log-concave density.
+\end{theorem}
+
+The second mean is the mean residual life. Normal, uniform, exponential and logistic laws have log-concave densities.
+
+\section{An example with three values}\label{sec:three}
+
+Let $X$ take the values $-1,0,4$ and $Y$ the values $-1,0,5$, both with the probabilities $\frac1{10},\frac8{10},
+\frac1{10}$. The quantile functions agree at $p\le\frac9{10}$, and for $p>\frac9{10}$ the one of $Y$ is larger by $1$.
+So $F_Y^{-1}-F_X^{-1}$ does not decrease, which is \eqref{eq:disp}. We compute the expectiles at the levels
+$\frac16$ and $\frac15$. Multiply \eqref{eq:def} by $10$ and divide by $1-u$; the quotient $u/(1-u)$ is $\frac15$ for
+$u=\frac16$ and $\frac14$ for $u=\frac15$.
+\begin{itemize}
+\item $e_X(\frac16)$: for $-1\le t\le0$ the equation is $\frac15\bigl(8(-t)+(4-t)\bigr)=t+1$, so $4-9t=5t+5$ and
+$t=-\frac1{14}$.
+\item $e_X(\frac15)=0$: at $t=0$ the equation is $\frac14\cdot4=1$.
+\item $e_Y(\frac16)=0$: at $t=0$ the equation is $\frac15\cdot5=1$.
+\item $e_Y(\frac15)$: for $0\le t\le5$ the equation is $\frac14(5-t)=8t+(t+1)$, so $5-t=36t+4$ and $t=\frac1{37}$.
+\end{itemize}
+Between the two levels the expectile of $X$ moves by $\frac1{14}$ and the expectile of $Y$ only by $\frac1{37}$,
+although $Y$ is more dispersed.
+
+The reason is the heavy value $0$. Below the level $\frac12$ a value counts with weight $u$ as long as it is above the
+expectile, and with the larger weight $1-u$ as soon as it is below. When the expectile passes a heavy value, the total
+weight jumps up, and from then on the expectile moves more slowly. For $Y$ this happens at the level $\frac16$, for $X$
+only at the level $\frac15$. In the language of Theorem \ref{thm:pos}: the mean
+$\EE(t-X\mid X\le t)$ falls from $1$ to $\frac19$ when $t$ passes $0$.
+
+\section{Proof of Theorem \ref{thm:main}}
+
+\subsection{Reflection}
+By \eqref{eq:def}, $e_{-X}(u)=-e_X(1-u)$. If $X\disp Y$, then $-X\disp-Y$, because $F_{-X}^{-1}(p)$ is minus the right
+limit of $F_X^{-1}$ at $1-p$ and \eqref{eq:disp} passes to right limits. Moreover $\varrho(1-v,1-u)=\varrho(u,v)$. So
+both parts for $u>\frac12$ follow from the case $v<\frac12$, applied to $-X$, $-Y$ and the levels $1-v<1-u$.
+
+\subsection{Levels on both sides of one half}
+Let $X\disp Y$. We show that
+\begin{equation}\label{eq:shift}
+e_Y(w)-e_X(w)\ge\EE Y-\EE X\ \text{ if }w\ge\tfrac12,\qquad e_Y(w)-e_X(w)\le\EE Y-\EE X\ \text{ if }w\le\tfrac12 .
+\end{equation}
+This gives (a) for $u\le\frac12\le v$. For the variables considered in \cite{EK} it is contained in their Theorem 9. Let $U$ be
+uniform on $(0,1)$. We may take $X=F_X^{-1}(U)$ and $Y=F_Y^{-1}(U)$. Then $D=Y-X$ is a nondecreasing function of $U$ by
+\eqref{eq:disp}. Let $d=\EE D$. Put $\ell(s)=ws$ and $\lambda(s)=w$ for $s\ge0$, and $\ell(s)=(1-w)s$ and
+$\lambda(s)=1-w$ for $s<0$, so that $t=e_X(w)$ is the zero of the decreasing function $t\mapsto\EE\,\ell(X-t)$. If
+$w\ge\frac12$, then $\ell$ is convex and $\ell(s+h)\ge\ell(s)+\lambda(s)h$ for all $s$ and $h$. With $s=X-t$ and
+$h=D-d$ we get
+\[
+\EE\,\ell\bigl(Y-(t+d)\bigr)\ge\EE\,\ell(X-t)+\EE\bigl[\lambda(X-t)(D-d)\bigr]=\Cov\bigl(\lambda(X-t),D\bigr)\ge0 ,
+\]
+since $\lambda(X-t)$ and $D$ are both nondecreasing functions of $U$. Hence $e_Y(w)\ge t+d$. If $w\le\frac12$, then
+$\ell$ is concave, $\lambda(X-t)$ is a nonincreasing function of $U$, and both inequalities are reversed.
+
+\subsection{Levels below one half}
+Let $u<v<\frac12$ and $X\disp Y$. Consider $G_X(t)=v\,\EE(X-t)_+-(1-v)\,\EE(t-X)_+$, whose zero is $e_X(v)$. When
+$t$ grows by $h>0$, the term under the expectation falls for every value of $X$ by at least $vh$ and at most
+$(1-v)h$, because $v<1-v$. Therefore
+\begin{equation}\label{eq:slope}
+v\,\bigl(e_X(v)-e_X(u)\bigr)\le G_X\bigl(e_X(u)\bigr)\le(1-v)\,\bigl(e_X(v)-e_X(u)\bigr) .
+\end{equation}
+At $t=e_X(u)$ put $P=\EE(X-t)_+$. Then $\EE(t-X)_+=\frac{u}{1-u}P$ by \eqref{eq:def}, and the difference of these two
+means is $\EE X-t$. So $P=\frac{1-u}{1-2u}(\EE X-t)$ and
+\begin{equation}\label{eq:G}
+G_X\bigl(e_X(u)\bigr)=P\,\Bigl(v-\frac{(1-v)u}{1-u}\Bigr)=\frac{v-u}{1-u}\,P=\frac{v-u}{1-2u}\,\bigl(\EE X-e_X(u)\bigr) .
+\end{equation}
+The same holds for $Y$. By \eqref{eq:shift} with $w=u$ we have $\EE Y-e_Y(u)\ge\EE X-e_X(u)$, and so \eqref{eq:G}
+gives $G_Y(e_Y(u))\ge G_X(e_X(u))$. Together with the left part of \eqref{eq:slope} for $X$ and the right part for $Y$,
+\[
+e_Y(v)-e_Y(u)\ge\frac{G_Y(e_Y(u))}{1-v}\ge\frac{G_X(e_X(u))}{1-v}\ge\frac{v}{1-v}\,\bigl(e_X(v)-e_X(u)\bigr) .
+\]
+This proves (a).
+
+\subsection{The factor is best possible}
+If $u\le\frac12\le v$, take $Y=X$. Let $v<\frac12$, $0<q<\frac12$, and
+\begin{equation}\label{eq:family}
+\begin{gathered}
+\PP(X=-1)=\PP(Y=-1)=q,\quad \PP(X=0)=\PP(Y=0)=1-2q,\quad \PP(X=b)=\PP(Y=c)=q,\\
+b=\frac{1-v}{v}<c=\frac{1-u}{u} .
+\end{gathered}
+\end{equation}
+As in Section \ref{sec:three} we see that $X\disp Y$. For $X$ at the level $v$
+both sides of \eqref{eq:def} at $t=0$ are $(1-v)q$, so $e_X(v)=0$. In the same way $e_Y(u)=0$. For $-1\le t\le0$ the
+left side of \eqref{eq:def} minus the right side is, for $X$ at the level $u$,
+\[
+u\bigl[(1-2q)(-t)+q(b-t)\bigr]-(1-u)q(t+1)=-\frac{q(v-u)}{v}-t\,\bigl[u(1-2q)+q\bigr],
+\]
+because $ub-(1-u)=-(v-u)/v$. For $0\le t\le c$ it is, for $Y$ at the level $v$,
+\[
+vq(c-t)-(1-v)\bigl[(1-2q)t+q(t+1)\bigr]=\frac{q(v-u)}{u}-t\,\bigl[(1-v)(1-2q)+q\bigr],
+\]
+because $vc-(1-v)=(v-u)/u$. The zeros of the two linear functions lie in the two intervals, since $(v-u)/v<1$ and since the
+left side of \eqref{eq:def} is $0$ at $t=c$. So
+\begin{equation}\label{eq:two}
+e_X(v)-e_X(u)=\frac{q(v-u)}{v\,[u(1-2q)+q]},\qquad e_Y(v)-e_Y(u)=\frac{q(v-u)}{u\,[(1-v)(1-2q)+q]} .
+\end{equation}
+For $q\to0$ the quotient of the second number by the first tends to $v/(1-v)$. This proves (b) for variables with three
+values. The example of Section \ref{sec:three} is the case $u=\frac16$, $v=\frac15$, $q=\frac1{10}$.
+
+For densities we use that expectiles depend continuously on the variable. Let $X$ and $X'$ be on the same probability
+space, and let $m$ and $M$ be the minimum and the maximum of $u$ and $1-u$. Then
+\begin{equation}\label{eq:lip}
+|e_X(u)-e_{X'}(u)|\le\frac Mm\,\EE|X-X'| .
+\end{equation}
+Indeed, let $g$ and $g'$ be the left side of \eqref{eq:def} minus the right side, for $X$ and for $X'$. As in
+\eqref{eq:slope}, both functions fall with slopes between $m$ and $M$, and $|g(t)-g'(t)|\le M\,\EE|X-X'|$ for every $t$. At
+$t=e_X(u)$ we have $g(t)=0$, so $m\,|t-e_{X'}(u)|\le|g'(t)|\le M\,\EE|X-X'|$.
+
+Let $X$ be as in \eqref{eq:family} and let $\varphi(x)=x$ for $x\le0$ and $\varphi(x)=\frac cb x$ for $x>0$. Then
+$\varphi(X)$ has the law of $Y$, and $\varphi(x)-x$ does not decrease. For $0<\delta<1$ let $X_\delta$ be $X+\delta V$
+with probability $1-\delta$ and $W$ with probability $\delta$, where $V$ is uniform on $(-1,1)$, $W$ is uniform on
+$(-2,b+1)$, and all choices are independent. Put $Y_\delta=\varphi(X_\delta)$. Both variables have densities as required
+in (b). Since $\varphi$ is continuous and strictly increasing, $F_{Y_\delta}^{-1}=\varphi(F_{X_\delta}^{-1})$, and hence
+$X_\delta\disp Y_\delta$. For $\delta\to0$ we have $\EE|X_\delta-X|\to0$ and
+$\EE|Y_\delta-\varphi(X)|\le\frac cb\,\EE|X_\delta-X|\to0$, so by \eqref{eq:lip} the four expectiles converge to those
+of $X$ and $Y$, and a strict inequality between them stays true for small $\delta$. This proves (b). \qed
+
+\section{An example with explicit densities}\label{sec:dens}
+
+Let $X$ be uniform on $(-1,1)$ with probability $\frac8{10}$, uniform on $(-36,0)$ with
+probability $\frac1{10}$, and uniform on $(0,116)$ with probability $\frac1{10}$. Let $Y=X$ if $X\le0$ and $Y=2X$ if
+$X>0$. The densities are constant on the following intervals and zero outside.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+density of $X$ & $\frac1{360}$ on $(-36,-1)$ & $\frac{29}{72}$ on $(-1,0)$ & $\frac{93}{232}$ on $(0,1)$ & $\frac1{1160}$ on $(1,116)$\\[3pt]
+density of $Y$ & $\frac1{360}$ on $(-36,-1)$ & $\frac{29}{72}$ on $(-1,0)$ & $\frac{93}{464}$ on $(0,2)$ & $\frac1{2320}$ on $(2,232)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $F_Y^{-1}-F_X^{-1}=\max(F_X^{-1},0)$ does not decrease, so $X\disp Y$. We compare the levels $u=\frac17$ and
+$v=\frac14$.
+
+\emph{Two expectiles are zero.} We have $\EE(X)_+=\frac8{10}\cdot\frac14+\frac1{10}\cdot58=6$ and
+$\EE(-X)_+=\frac8{10}\cdot\frac14+\frac1{10}\cdot18=2$, hence $\EE(Y)_+=12$ and $\EE(-Y)_+=2$. Since
+$\frac14\cdot6=\frac34\cdot2$ and $\frac17\cdot12=\frac67\cdot2$, we get $e_X(\frac14)=0$ and $e_Y(\frac17)=0$.
+
+\emph{$e_X(\frac17)<-3$.} At $t=-3$ all values below $t$ are in the first interval, and
+\[
+\EE(t-X)_+=\frac{33^2}{2\cdot360}=\frac{121}{80},\qquad
+\EE(X-t)_+=\EE X-t+\EE(t-X)_+=4+3+\frac{121}{80}=\frac{681}{80} .
+\]
+Now $\frac17\cdot681=\frac{681}7<\frac{726}7=\frac67\cdot121$. So at $t=-3$ the left side of \eqref{eq:def} is smaller
+than the right side, and the expectile lies below $-3$.
+
+\emph{$e_Y(\frac14)<3$.} At $t=3$ all values above $t$ are in the last interval, and
+\[
+\EE(Y-t)_+=\frac{229^2}{2\cdot2320}=\frac{52441}{4640},\qquad
+\EE(t-Y)_+=\EE(Y-t)_+-(\EE Y-t)=\frac{52441}{4640}-7=\frac{19961}{4640} .
+\]
+Now $\frac14\cdot52441<\frac14\cdot59883=\frac34\cdot19961$. So the expectile lies below $3$.
+
+Together, $e_X(\frac14)-e_X(\frac17)>3>e_Y(\frac14)-e_Y(\frac17)$, and \eqref{eq:edisp} fails. By the same formulas
+$e_X(\frac17)=24\sqrt{19}-108$ and $e_Y(\frac14)=\sqrt{10565280}-3248$, so the two ranges are about $3.386$ and $2.428$.
+
+\section{Proof of Theorem \ref{thm:pos}}
+
+Let $Z$ have a distribution function $F$ that is continuous, and strictly increasing on an interval $(a,b)$ that carries
+the law. Let $S(t)=\EE(t-Z)_+$ and $R(t)=\EE(Z-t)_+$. Then $S'=F$ and $R'=-(1-F)$. By \eqref{eq:def} the level that
+belongs to $t$ is $u=S/(R+S)$, with the derivative $\bigl(FR+(1-F)S\bigr)/(R+S)^2>0$. So $e_Z$ is continuously
+differentiable. At $t=e_Z(u)$ we have $S=u(R+S)$ and $R=(1-u)(R+S)$, and therefore
+\begin{equation}\label{eq:deriv}
+e_Z'(u)=\frac{R+S}{(1-u)F+u(1-F)}=\frac{S}{u\,W(p)}=\frac{R}{(1-u)\,W(p)},\qquad p=F(t),\quad W(p)=u+(1-2u)p .
+\end{equation}
+Define
+\[
+\sigma_Z(p)=\int_0^p\bigl(F_Z^{-1}(p)-F_Z^{-1}(r)\bigr)\,dr,\qquad \tau_Z(p)=\int_p^1\bigl(F_Z^{-1}(r)-F_Z^{-1}(p)\bigr)\,dr ,
+\]
+so that $S(t)=\sigma_Z(p)$ and $R(t)=\tau_Z(p)$ for $p=F(t)$. The function $\sigma_Z$ is nondecreasing and $\tau_Z$ is
+nonincreasing. If $X\disp Y$, then \eqref{eq:disp} gives $\sigma_X\le\sigma_Y$ and $\tau_X\le\tau_Y$ on $(0,1)$. Since
+$\EE(t-Z\mid Z\le t)=\sigma_Z(p)/p$, the first condition of the theorem says that $\sigma_Z(p)/p$ is nondecreasing.
+
+We show $e_Y'(u)\ge e_X'(u)$ for all $u\ne\frac12$. Integration then gives \eqref{eq:edisp}. By reflection, which
+exchanges the two conditions, it is enough to take $u<\frac12$. Then $W$ is increasing. Let $p_X=F_X(e_X(u))$ and
+$p_Y=F_Y(e_Y(u))$.
+
+If $p_Y\le p_X$, then $\tau_Y(p_Y)\ge\tau_X(p_Y)\ge\tau_X(p_X)$ and $W(p_Y)\le W(p_X)$, and the last expression in
+\eqref{eq:deriv} shows $e_Y'(u)\ge e_X'(u)$. No condition is needed here.
+
+If $p_Y>p_X$, let $Z$ be the variable for which the first condition holds. The function
+$\sigma_Z(p)/W(p)=\bigl(\sigma_Z(p)/p\bigr)\cdot\bigl(p/W(p)\bigr)$ is nondecreasing, since $p/(u+(1-2u)p)$ is
+increasing. If $Z=X$, then
+\[
+\frac{\sigma_Y(p_Y)}{W(p_Y)}\ge\frac{\sigma_X(p_Y)}{W(p_Y)}\ge\frac{\sigma_X(p_X)}{W(p_X)},
+\qquad\text{and if }Z=Y,\qquad
+\frac{\sigma_Y(p_Y)}{W(p_Y)}\ge\frac{\sigma_Y(p_X)}{W(p_X)}\ge\frac{\sigma_X(p_X)}{W(p_X)} .
+\]
+By the second expression in \eqref{eq:deriv} this is again $e_Y'(u)\ge e_X'(u)$.
+
+Finally let $Z$ have a density $f$ that is log-concave and positive on $(a,b)$. For fixed $s>0$ the quotient
+$f(t-s)/f(t)$ does not decrease when $t$ grows in $(a,b)$. Integration over $s>0$ shows that $F/f$ does not decrease, so
+$F$ is log-concave on $(a,b)$. The same step with $F$ in place of $f$ shows that
+$\EE(t-Z\mid Z\le t)=S(t)/F(t)=\int_0^\infty F(t-s)/F(t)\,ds$ does not decrease. The second condition follows by
+reflection. \qed
+
+\subsection*{Programs}
+The proofs do not use a computer. The program \file{verify.py} checks the two examples and formula \eqref{eq:two} in
+exact rational numbers, and tests Theorem \ref{thm:main}(a) on random laws with at most six values. The program
+\file{second\_check.py} shares no code with it. It describes laws by the derivative of the quantile function, calculates
+with floating point numbers, and tests both theorems on random pairs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+
+\bibitem{Be}
+F. Bellini, \emph{Isotonicity properties of generalized quantiles}, Statist. Probab. Lett. \textbf{82} (2012),
+2017-2024. \url{https://doi.org/10.1016/j.spl.2012.07.003}
+
+\bibitem{BL}
+P. J. Bickel and E. L. Lehmann, \emph{Descriptive statistics for nonparametric models. IV. Spread}, in: Contributions to
+Statistics, Springer, Dordrecht, 1979, pp. 33-40.
+
+\bibitem{EK}
+A. Eberl and B. Klar, \emph{Stochastic orders and measures of skewness and dispersion based on expectiles}, Statist.
+Papers \textbf{64} (2023), 509-527. \url{https://arxiv.org/abs/2108.06138}
+
+\bibitem{NP}
+W. K. Newey and J. L. Powell, \emph{Asymmetric least squares estimation and testing}, Econometrica \textbf{55} (1987),
+819-847. \url{https://doi.org/10.2307/1911031}
+
+\bibitem{SS}
+M. Shaked and J. G. Shanthikumar, \emph{Stochastic Orders}, Springer, New York, 2007.
+
+\bibitem{ZZH}
+K.-Y. Zeng, W.-W. Zhuang and T.-Z. Hu, \emph{Dispersive orderings induced by differences of inter risk measures}, J. Appl.
+Probab. \textbf{60} (2023), 358-365. \url{https://doi.org/10.1017/jpr.2022.49}
+
+\end{thebibliography}
+
+\end{document}

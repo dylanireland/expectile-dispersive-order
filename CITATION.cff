@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The dispersive order does not imply the expectile dispersive order"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Eberl and Klar asked whether the dispersive order of random variables implies the expectile dispersive order. This
+  repository has a note that answers the question. The answer is no: the inequality holds for two levels on different
+  sides of 1/2 and can fail for all other pairs of levels. The note also finds the exact loss and shows that the
+  implication is true if one of the two variables has a log-concave density. Two programs check the examples. Not peer
+  reviewed. The programs are under the MIT License. The note and the text are under the Creative Commons Attribution
+  4.0 International License (CC BY 4.0).
+keywords:
+  - expectile
+  - dispersive order
+  - dilation order
+  - interexpectile range
+  - log-concave density
