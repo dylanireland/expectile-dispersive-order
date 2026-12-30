@@ -5,6 +5,8 @@ By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: ple
 A. Eberl and B. Klar asked whether one way to say "Y is more spread out than X" implies another one [1]. The note in
 this repository, [paper.tex](paper.tex), shows that it does not, and says how much of it is true.
 
+The paper is on Hexagon: [hexagon:2612.11706](https://hexagonmath.org/2612.11706).
+
 ## Balance points
 
 Take a lottery with ten tickets: one with the number -1, eight with 0 and one with 4. Imagine the tickets as weights on
