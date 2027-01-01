@@ -109,7 +109,8 @@ The dispersive order does imply the expectile dispersive order if one of the two
 Let $X\disp Y$ have continuous distribution functions that are strictly increasing on open intervals which carry the
 laws. Suppose that for $Z=X$ or for $Z=Y$ the mean $\EE(t-Z\mid Z\le t)$ does not decrease when $t$ grows in the interval
 of $Z$, and that for $Z=X$ or for $Z=Y$ the mean $\EE(Z-t\mid Z>t)$ does not increase. Then \eqref{eq:edisp} holds. Both
-conditions are satisfied if at least one of $X$ and $Y$ has a log-concave density.
+conditions are satisfied if at least one of $X$ and $Y$ has a log-concave density. In this case \eqref{eq:edisp} follows from $X\disp Y$ without
+any assumption on the distribution function of the other variable.
 \end{theorem}
 
 The second mean is the mean residual life. Normal, uniform, exponential and logistic laws have log-concave densities.
@@ -300,7 +301,24 @@ Finally let $Z$ have a density $f$ that is log-concave and positive on $(a,b)$. 
 $f(t-s)/f(t)$ does not decrease when $t$ grows in $(a,b)$. Integration over $s>0$ shows that $F/f$ does not decrease, so
 $F$ is log-concave on $(a,b)$. The same step with $F$ in place of $f$ shows that
 $\EE(t-Z\mid Z\le t)=S(t)/F(t)=\int_0^\infty F(t-s)/F(t)\,ds$ does not decrease. The second condition follows by
-reflection. \qed
+reflection.
+
+It remains to drop the assumption on the other variable in this case. Let $U$ be uniform on $(0,1)$. We may take $X=F_X^{-1}(U)$ and
+$Y=F_Y^{-1}(U)$.
+
+If $Y$ has a log-concave density, then $F_Y^{-1}$ is continuous and strictly increasing. By \eqref{eq:disp} $F_X^{-1}$ is continuous. For
+$n\ge2$ let $X_n=(1-\frac1n)X+\frac1nY$. Its quantile function $(1-\frac1n)F_X^{-1}+\frac1nF_Y^{-1}$ is continuous and strictly increasing, so
+$X_n$ and $Y$ satisfy the assumptions of the theorem, and \eqref{eq:disp} gives $X_n\disp Y$. So \eqref{eq:edisp} holds for $X_n$ and $Y$. Since
+$\EE|X_n-X|=\frac1n\EE|Y-X|\to0$, it holds for $X$ and $Y$ by \eqref{eq:lip}.
+
+If $X$ has a log-concave density, let $D=F_Y^{-1}-F_X^{-1}$. This function is nondecreasing and integrable on $(0,1)$. For $n\ge2$ and $0<p<1$ let
+\[
+D_n(p)=n\int_0^{1/n}D\bigl((1-\tfrac1n)p+s\bigr)\,ds .
+\]
+The function $D_n$ is nondecreasing and continuous, and $\int_0^1|D_n|\,dp\le2\int_0^1|D|\,dp$. The map $D\mapsto D_n$ is linear, and for functions
+that are continuous on $[0,1]$ the $D_n$ converge uniformly to $D$. Since these functions are dense in $L^1(0,1)$, we get $\int_0^1|D_n-D|\,dp\to0$.
+The variable $Y_n=X+D_n(U)$ has the continuous and strictly increasing quantile function $F_X^{-1}+D_n$, so $X\disp Y_n$, and \eqref{eq:edisp}
+holds for $X$ and $Y_n$. Since $\EE|Y_n-Y|\to0$, it holds for $X$ and $Y$ by \eqref{eq:lip}. \qed
 
 \subsection*{Programs}
 The proofs do not use a computer. The program \file{verify.py} checks the two examples and formula \eqref{eq:two} in
